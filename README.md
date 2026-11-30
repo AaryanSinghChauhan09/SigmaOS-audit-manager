@@ -1,0 +1,34 @@
+# SigmaOS-audit-manager
+
+Security audit event logging for SigmaOS with integrity chaining.
+
+## Features
+
+- **Event Categories**: Authentication, authorization, file access, config, network, process, crypto
+- **Outcomes**: Success, failure, denied
+- **Integrity Chain**: Each event hash-chained to the previous (tamper-evident)
+- **Chain Verification**: Verify integrity from any point forward
+- **Details**: Arbitrary key/value metadata per event
+- **Retention**: Configurable max events with pruning
+- **Statistics**: Outcome and category counts
+- **JSON Persistence**: `$XDG_STATE_HOME/sigmaos/audit-manager.json`
+
+## CLI
+
+```
+sigmaos-audit-manager record <id> <category> <action> <subject> <outcome> [target] [origin]
+sigmaos-audit-manager get <id>
+sigmaos-audit-manager list [category]
+sigmaos-audit-manager by-subject <subject>
+sigmaos-audit-manager by-outcome <outcome>
+sigmaos-audit-manager verify
+sigmaos-audit-manager stats
+sigmaos-audit-manager max-events <n>
+sigmaos-audit-manager path
+```
+
+## See Also
+
+- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger)
+- [SigmaOS-security-scanner](https://github.com/AaryanSinghChauhan09/SigmaOS-security-scanner)
+- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager)
