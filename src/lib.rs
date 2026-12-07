@@ -278,7 +278,7 @@ impl AuditManager {
     pub fn list_events(&self, category: Option<&EventCategory>) -> Vec<&AuditEvent> {
         self.events
             .values()
-            .filter(|e| category.map_or(true, |c| &e.category == c))
+            .filter(|e| category.is_none_or(|c| &e.category == c))
             .collect()
     }
 
