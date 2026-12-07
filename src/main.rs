@@ -92,7 +92,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let cat = args.get(2).map(|s| parse_category(s));
             let cat_ref = cat.as_ref();
             for e in mgr.list_events(cat_ref) {
-                println!("{} {} {} {} {:?}", e.id, e.timestamp, e.subject, e.action, e.outcome);
+                println!(
+                    "{} {} {} {} {:?}",
+                    e.id, e.timestamp, e.subject, e.action, e.outcome
+                );
             }
         }
         "by-subject" => {
@@ -132,7 +135,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             for (cat, count) in cats {
                 println!("  {}: {}", cat, count);
             }
-            println!("  Chain head: {}", &mgr.chain_head[..16.min(mgr.chain_head.len())]);
+            println!(
+                "  Chain head: {}",
+                &mgr.chain_head[..16.min(mgr.chain_head.len())]
+            );
         }
         "max-events" => {
             if args.len() < 3 {

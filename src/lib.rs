@@ -95,7 +95,9 @@ impl AuditEvent {
         outcome: EventOutcome,
     ) -> Result<Self, AuditError> {
         if id.is_empty() || action.is_empty() || subject.is_empty() {
-            return Err(AuditError::InvalidEvent("id, action, subject required".into()));
+            return Err(AuditError::InvalidEvent(
+                "id, action, subject required".into(),
+            ));
         }
         Ok(Self {
             id,
@@ -209,7 +211,14 @@ impl AuditManager {
             }
         }
 
-        Ok(Self { events, event_order, enabled, max_events, chain_head, state_path })
+        Ok(Self {
+            events,
+            event_order,
+            enabled,
+            max_events,
+            chain_head,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -226,7 +235,11 @@ impl AuditManager {
             fs::create_dir_all(parent)?;
         }
         let p = Persist {
-            events: self.event_order.iter().filter_map(|id| self.events.get(id)).collect(),
+            events: self
+                .event_order
+                .iter()
+                .filter_map(|id| self.events.get(id))
+                .collect(),
             event_order: &self.event_order,
             enabled: self.enabled,
             max_events: self.max_events,
@@ -271,22 +284,35 @@ impl AuditManager {
 
     /// Lists events by subject.
     pub fn events_by_subject(&self, subject: &str) -> Vec<&AuditEvent> {
-        self.events.values().filter(|e| e.subject == subject).collect()
+        self.events
+            .values()
+            .filter(|e| e.subject == subject)
+            .collect()
     }
 
     /// Lists events by outcome.
     pub fn events_by_outcome(&self, outcome: &EventOutcome) -> Vec<&AuditEvent> {
-        self.events.values().filter(|e| &e.outcome == outcome).collect()
+        self.events
+            .values()
+            .filter(|e| &e.outcome == outcome)
+            .collect()
     }
 
     /// Verifies the integrity chain from a given event forward.
     pub fn verify_chain(&self, from_id: Option<&str>) -> bool {
         let start_idx = match from_id {
-            Some(id) => self.event_order.iter().position(|eid| eid == id).unwrap_or(0),
+            Some(id) => self
+                .event_order
+                .iter()
+                .position(|eid| eid == id)
+                .unwrap_or(0),
             None => 0,
         };
         let mut prev_hash = if start_idx > 0 {
-            self.events.get(&self.event_order[start_idx - 1]).map(|e| e.hash.clone()).unwrap_or_default()
+            self.events
+                .get(&self.event_order[start_idx - 1])
+                .map(|e| e.hash.clone())
+                .unwrap_or_default()
         } else {
             String::new()
         };
@@ -346,9 +372,30 @@ mod tests {
 
     #[test]
     fn test_event_validation() {
-        assert!(AuditEvent::new("".to_string(), EventCategory::Authentication, "a".to_string(), "s".to_string(), EventOutcome::Success).is_err());
-        assert!(AuditEvent::new("id".to_string(), EventCategory::Authentication, "".to_string(), "s".to_string(), EventOutcome::Success).is_err());
-        assert!(AuditEvent::new("id".to_string(), EventCategory::Authentication, "a".to_string(), "".to_string(), EventOutcome::Success).is_err());
+        assert!(AuditEvent::new(
+            "".to_string(),
+            EventCategory::Authentication,
+            "a".to_string(),
+            "s".to_string(),
+            EventOutcome::Success
+        )
+        .is_err());
+        assert!(AuditEvent::new(
+            "id".to_string(),
+            EventCategory::Authentication,
+            "".to_string(),
+            "s".to_string(),
+            EventOutcome::Success
+        )
+        .is_err());
+        assert!(AuditEvent::new(
+            "id".to_string(),
+            EventCategory::Authentication,
+            "a".to_string(),
+            "".to_string(),
+            EventOutcome::Success
+        )
+        .is_err());
     }
 
     #[test]
@@ -399,7 +446,10 @@ mod tests {
         e2.category = EventCategory::FileAccess;
         mgr.record(e2).unwrap();
 
-        assert_eq!(mgr.list_events(Some(&EventCategory::Authentication)).len(), 1);
+        assert_eq!(
+            mgr.list_events(Some(&EventCategory::Authentication)).len(),
+            1
+        );
         assert_eq!(mgr.list_events(Some(&EventCategory::FileAccess)).len(), 1);
         assert_eq!(mgr.list_events(None).len(), 2);
     }
