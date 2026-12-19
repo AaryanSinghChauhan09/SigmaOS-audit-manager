@@ -1,6 +1,6 @@
 ---
 name: sigmaos-audit-manager-maintenance
-description: Maintain SigmaOS-audit-manager (system): Security audit event logging
+description: "Maintain SigmaOS-audit-manager (system): Security audit event logging"
 ---
 
 # SigmaOS-audit-manager Maintenance & Parity Skill
