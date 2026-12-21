@@ -7,3 +7,6 @@ category = "security"
 provides = ["audit-log", "integrity-chain"]
 depends = []
 entrypoint = "sigmaos-audit-manager"
+
+[maturity]
+status = "implemented"
