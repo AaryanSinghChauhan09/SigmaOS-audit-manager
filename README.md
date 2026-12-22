@@ -29,6 +29,6 @@ sigmaos-audit-manager path
 
 ## See Also
 
-- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger)
-- [SigmaOS-security-scanner](https://github.com/AaryanSinghChauhan09/SigmaOS-security-scanner)
-- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager)
+- [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger) — System logger for SigmaOS
+- [SigmaOS-security-scanner](https://github.com/AaryanSinghChauhan09/SigmaOS-security-scanner) — Security vulnerability scanning
+- [SigmaOS-privilege-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-privilege-manager) — SigmaOS privilege manager for sudo/doas-like privilege escalation
