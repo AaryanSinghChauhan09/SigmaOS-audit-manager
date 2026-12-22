@@ -6,7 +6,7 @@ Security audit event logging
 
 SigmaOS-audit-manager is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-audit-manager`
 
 **Depends on:** (none)
 
