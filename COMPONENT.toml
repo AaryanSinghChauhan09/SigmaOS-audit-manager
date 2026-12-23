@@ -1,5 +1,5 @@
 [component]
-name = "audit-manager"
+name = "SigmaOS-audit-manager"
 description = "Security audit event logging"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
