@@ -2,15 +2,15 @@
 name = "SigmaOS-audit-manager"
 description = "Security audit event logging"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "security"
-provides = ["audit-log", "integrity-chain"]
-depends = []
 entrypoint = "sigmaos-audit-manager"
 
 [contract]
-provides = ["sigmaos-audit-manager"]
+provides = ["sigmaos-audit-manager", "audit-log", "integrity-chain"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
