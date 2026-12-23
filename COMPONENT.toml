@@ -4,7 +4,7 @@ description = "Security audit event logging"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "security"
+category = "Security"
 entrypoint = "sigmaos-audit-manager"
 
 [contract]
