@@ -13,4 +13,4 @@ provides = ["sigmaos-audit-manager"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"

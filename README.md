@@ -27,6 +27,13 @@ sigmaos-audit-manager max-events <n>
 sigmaos-audit-manager path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-system-logger](https://github.com/AaryanSinghChauhan09/SigmaOS-system-logger) — System logger for SigmaOS
